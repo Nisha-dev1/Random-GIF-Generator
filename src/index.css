@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Ensure full height */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Rhombus / Diamond dot pattern */
+.bg-dotted {
+  background-color: #a3c4f3;
+  background-image: 
+    radial-gradient(white 1.5px, transparent 1.5px),
+    radial-gradient(white 1.5px, transparent 1.5px);
+  background-size: 20px 20px;  /* grid spacing */
+  background-position: 0 0, 10px 10px; /* perfect offset */
+}
+
+
+/* Spinner */
+.spinner {
+   --d: 24.6px;
+   width: 4.5px;
+   height: 4.5px;
+   border-radius: 50%;
+   color: #474bff;
+   box-shadow: calc(1*var(--d))      calc(0*var(--d))     0 0,
+          calc(0.707*var(--d))  calc(0.707*var(--d)) 0 1.1px,
+          calc(0*var(--d))      calc(1*var(--d))     0 2.2px,
+          calc(-0.707*var(--d)) calc(0.707*var(--d)) 0 3.4px,
+          calc(-1*var(--d))     calc(0*var(--d))     0 4.5px,
+          calc(-0.707*var(--d)) calc(-0.707*var(--d))0 5.6px,
+          calc(0*var(--d))      calc(-1*var(--d))    0 6.7px;
+   animation: spinner-a90wxe 1s infinite steps(8);
+}
+
+@keyframes spinner-a90wxe {
+   100% {
+      transform: rotate(1turn);
+   }
+}
